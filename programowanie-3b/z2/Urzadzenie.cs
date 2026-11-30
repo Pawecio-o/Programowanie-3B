@@ -4,43 +4,67 @@ using System.Text;
 
 namespace z2
 {
-    internal abstract class Urzadzenie
+    abstract class Urzadzenie
     {
-        bool JestWlaczone { get; set; }
+        public bool JestWlaczone { get; set; }
         public void Wlacz() { JestWlaczone = true; }
         public void Wylacz() { JestWlaczone = false; }
 
-        public abstract void ZwiększUstawienie(bool JestWlaczone);
+        public abstract void ZwiekszUstawienie(bool JestWlaczone);
+
     }
 
-    internal class Lampa : Urzadzenie
+    class Lampa : Urzadzenie
     {
-        public override void ZwiększUstawienie(bool JestWlaczone)
+        public int Jasnosc = 25;
+        public override void ZwiekszUstawienie(bool JestWlaczone)
         {
-            int Jasnosc = 25;
-
-            if (JestWlaczone)
+            if (JestWlaczone && Jasnosc < 100)
             {
-                if(Jasnosc < 100)
-                {
                     Jasnosc += 25;
-                }
             }
         }
     }
 
-    internal class Wentylator : Urzadzenie
+    class Wentylator : Urzadzenie
     {
-        public override void ZwiększUstawienie(bool JestWlaczone)
+        public int Bieg = 1;
+        public override void ZwiekszUstawienie(bool JestWlaczone)
         {
-            int Bieg = 1;
-            if (JestWlaczone)
+            if (JestWlaczone && Bieg < 3)
             {
-                if (Bieg < 3)
-                {
                     Bieg += 1;
-                }
             }
+        }
+    }
+
+    class Pilot
+    {
+        private Urzadzenie urzadzenie;
+
+        public Pilot(Urzadzenie urzadzenie)
+        {
+            this.urzadzenie = urzadzenie;
+        }
+
+        public void WybierzUrzadzenie(Urzadzenie urzadzenie)
+        {
+            this.urzadzenie = urzadzenie;
+        }
+
+        public void Wlacz()
+        {
+            urzadzenie.Wlacz();
+        }
+
+        public void Wylacz()
+        {
+            urzadzenie.Wylacz();
+        }
+
+        public void Zwieksz()
+        {
+            urzadzenie.ZwiekszUstawienie();
         }
     }
 }
