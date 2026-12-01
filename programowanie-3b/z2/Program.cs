@@ -19,3 +19,8 @@ pilot.Zwieksz();
 pilot.Zwieksz();
 pilot.Zwieksz();
 Console.WriteLine("Wentylator pracuje na biegu: " + wentylator.Bieg);
+
+pilot.WybierzUrzadzenie(lampa);
+pilot.Wlacz();
+pilot.Zwieksz();
+Console.WriteLine("Jasność lampy wzrasta do: " + lampa.Jasnosc + "%");

@@ -41,6 +41,7 @@ namespace z2
     class Pilot
     {
         private Urzadzenie urzadzenie;
+        public bool CzyWlaczone;
 
         public Pilot(Urzadzenie urzadzenie)
         {
@@ -55,16 +56,18 @@ namespace z2
         public void Wlacz()
         {
             urzadzenie.Wlacz();
+            CzyWlaczone = true;
         }
 
         public void Wylacz()
         {
             urzadzenie.Wylacz();
+            CzyWlaczone = false;
         }
 
         public void Zwieksz()
         {
-            urzadzenie.ZwiekszUstawienie();
+            urzadzenie.ZwiekszUstawienie(CzyWlaczone);
         }
     }
 }
